@@ -1,16 +1,9 @@
--- ==============================================
--- Kemiwatt Microgrid AI Module Database Schema
--- ==============================================
 
--- Drop old tables if exist
 DROP TABLE IF EXISTS energy_data CASCADE;
 DROP TABLE IF EXISTS anomalies CASCADE;
 DROP TABLE IF EXISTS optimization_results CASCADE;
 DROP TABLE IF EXISTS reports CASCADE;
 
--- ==========================
---  ENERGY DATA INGEST TABLE
--- ==========================
 CREATE TABLE energy_data (
     id SERIAL PRIMARY KEY,
     timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -24,9 +17,6 @@ CREATE TABLE energy_data (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- ==========================
---  ANOMALY DETECTION TABLE
--- ==========================
 CREATE TABLE anomalies (
     id SERIAL PRIMARY KEY,
     detected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -37,9 +27,6 @@ CREATE TABLE anomalies (
     resolved BOOLEAN DEFAULT FALSE
 );
 
--- ==========================
---  OPTIMIZATION RESULTS TABLE
--- ==========================
 CREATE TABLE optimization_results (
     id SERIAL PRIMARY KEY,
     strategy_name VARCHAR(100),
@@ -48,9 +35,6 @@ CREATE TABLE optimization_results (
     run_timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- ==========================
---  REPORTS TABLE
--- ==========================
 CREATE TABLE reports (
     id SERIAL PRIMARY KEY,
     generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

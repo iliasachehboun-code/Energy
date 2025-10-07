@@ -1,26 +1,24 @@
-# === FRONTEND Dockerfile (React + Tailwind) ===
-FROM node:18-alpine
+# ===== FRONTEND DOCKERFILE =====
+FROM node:18-alpine AS builder
 
-# Set working directory
 WORKDIR /app
 
-# Copy package files first (for build cache)
+# Copier les fichiers nécessaires
 COPY package*.json ./
+RUN npm install
 
-# Install dependencies properly
-RUN npm install --legacy-peer-deps
-
-# Copy the entire project
+# Copier tout le projet et builder
 COPY . .
-
-# Build for production
 RUN npm run build
 
-# Install a lightweight static server
+# ===== SERVEUR DE PRODUCTION =====
+FROM node:18-alpine
+
+WORKDIR /app
+COPY --from=builder /app/dist ./dist
 RUN npm install -g serve
 
-# Expose port 3000
 EXPOSE 3000
 
-# Start production build
-CMD ["serve", "-s", "build"]
+# Démarre le serveur statique
+CMD ["serve", "-s", "dist", "-l", "3000"]
