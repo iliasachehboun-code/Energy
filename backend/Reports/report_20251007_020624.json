@@ -1,0 +1,11 @@
+{
+    "total_records": 66,
+    "avg_power": NaN,
+    "avg_voltage": NaN,
+    "avg_temperature": NaN,
+    "total_anomalies": 0,
+    "critical_anomalies": 0,
+    "optimization_runs": 0,
+    "best_strategy": "N/A",
+    "best_gain_%": 0
+}

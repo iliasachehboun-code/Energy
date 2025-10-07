@@ -1,0 +1,23 @@
+[
+  {
+    "strategy_name":"Hybrid Load",
+    "baseline_efficiency":null,
+    "predicted_gain_percent":8.97,
+    "timestamp":"2025-10-07T01:58:29.617009",
+    "recommended_action":"Adjust inverter setpoints and prioritize load balancing for Hybrid Load."
+  },
+  {
+    "strategy_name":"PV Dominant",
+    "baseline_efficiency":null,
+    "predicted_gain_percent":2.75,
+    "timestamp":"2025-10-07T01:58:29.617009",
+    "recommended_action":"Adjust inverter setpoints and prioritize load balancing for PV Dominant."
+  },
+  {
+    "strategy_name":"Battery Priority",
+    "baseline_efficiency":null,
+    "predicted_gain_percent":2.39,
+    "timestamp":"2025-10-07T01:58:29.617009",
+    "recommended_action":"Adjust inverter setpoints and prioritize load balancing for Battery Priority."
+  }
+]
